@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With an empty tail, the coefficient is 1/(n+1)^head. At n=0 the only strict tuple is (d,d-1,...,1), so the normalization has the removable value specified in the frozen manuscript.",
+      "clause": "composition-and-polylogarithm",
+      "conclusion": "The resulting coefficient is exactly the coefficient of x^(n+d) in the strict-index polylogarithm of equation (4), which is the coefficient of x^n after removal of x^d.",
+      "definitions": "For a nonempty list, the sum over m in range N chooses its largest positive index m+1, and the recursive harmonic sum restricts all smaller indices to at most m. The empty list has weight one. The outer coefficient fixes the largest index at n+d.",
+      "dependencies": "The harmonic recursion, depth and normalized coefficient are explicit in Target.lean. No analytic extension or extra convergence assumption is needed for these formal coefficients.",
+      "hypotheses": "Every exponent is positive and d equals tail.length+1. The largest index n+d is always positive, so every denominator in the normalized coefficient is nonzero.",
+      "nonvacuity": "The normalized constant is the reciprocal of the positive weight product for that minimal tuple. It is strictly positive for every represented composition.",
+      "quantifiers": "The head is an arbitrary positive natural, and the tail is an arbitrary finite list of positive naturals, representing every nonempty composition of every positive depth.",
+      "scope_and_credit": "The strict-index definition is Xu and Zhao, arXiv:2609.11072v1, §1.3 equation (4), p. 3. Removing the factor x^d gives the equivalent normalization used in equation (5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For j=0 the smoothing multiplier is one and the reciprocal alone gives the coefficient. At n=0 the result is the reciprocal of the ell-th power of F(0), as stated in the paper.",
+      "clause": "ordinary-reciprocal-and-smoothing",
+      "conclusion": "Taking PowerSeries.coeff n after the multiplication yields exactly the ordinary C_n^{j;k;ell} defined by equation (5), with the depth factor already absorbed into F.",
+      "definitions": "PowerSeries.mk forms the normalized series F, inversion of its ell-th power represents F^(-ell), and invOneSubPow multiplies it by the formal expansion of (1-x)^(-j).",
+      "dependencies": "The Target uses real formal power series and Mathlib ordinary coefficients. The natural exponent on the reciprocal and invOneSubPow are the standard formal operations used here.",
+      "hypotheses": "The constant coefficient of F is positive, hence the formal inverse of F^ell exists. The power ell is a positive integer, and j and n are nonnegative integers.",
+      "nonvacuity": "The constant term argument ensures the reciprocal is a genuine inverse for all permitted parameter choices, rather than an undefined inverse of a zero-constant series.",
+      "quantifiers": "Every positive reciprocal power ell and every natural smoothing order j and coefficient index n are represented by PNat and Nat, respectively.",
+      "scope_and_credit": "This is the three-parameter coefficient definition of Xu and Zhao, equation (5), p. 4. The ordinary coefficient convention preserves their normalization and has no factorial rescaling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The depth-one case is the ordinary zeta series with exponent greater than one. Head equal to one is allowed for both sign assertions but does not invoke the zeta comparison.",
+      "clause": "admissible-zeta",
+      "conclusion": "The grouped real sum equals the paper’s convergent zeta(k)=Li_k(1); the reciprocal raised to ell therefore denotes the same zeta value factor in the inequality.",
+      "definitions": "Grouping the strict multiple-zeta sum by largest index m1 gives the normalized coefficient at n=m1-d. The indices below d cannot contribute, so this grouping accounts for the complete sum.",
+      "dependencies": "The grouped sum uses the same normalized coefficient and largest-index range as the first clause. The archive records this grouping in CompositionBoundary.result for the fixed reference.",
+      "hypotheses": "Head greater than one is precisely admissibility for the nonempty composition, as required by the paper. On this domain the sum converges and has positive terms.",
+      "nonvacuity": "There are admissible compositions such as the singleton head two. Their sums are strictly positive by the minimal tuple, so the reciprocal is meaningful.",
+      "quantifiers": "For each positive head and finite positive tail the zeta expression is defined as a real series sum indexed by n. The comparison in the target is restricted to head greater than one.",
+      "scope_and_credit": "The zeta definition and admissibility appear in §1.3 on p. 4 immediately before equation (5), and the comparison is explicitly included in Conjecture 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The permitted compositions include an empty tail and head one. The initial coefficient can be positive and the conclusion concerns only indices past a finite threshold.",
+      "clause": "eventual-negativity",
+      "conclusion": "The strict inequality coefficient < 0 is exactly the first displayed inequality in Conjecture 1.3. The atTop filter on Nat means it holds for every sufficiently large natural index.",
+      "definitions": "PowerSeries.coeff of xuZhaoReciprocal is the ordinary coefficient with j=0, since the paper’s smoothing factor is then equal to one.",
+      "dependencies": "This clause uses the reciprocal series from the second clause and the normalized series from the first clause. No admissibility or smoothing assumption is imposed.",
+      "hypotheses": "The only restrictions are the positive composition entries, nonempty depth and positive power, which follow from the outer PNat and List PNat binders.",
+      "nonvacuity": "The natural atTop filter expresses a nontrivial tail of the infinite sequence, and the coefficient is a genuine formal inverse for each choice of parameters.",
+      "quantifiers": "The universal head, tail and positive ell quantifiers precede the eventual quantifier over natural n. The lower threshold therefore may depend on the composition and ell.",
+      "scope_and_credit": "This is the first assertion of Conjecture 1.3, p. 4, due to Ce Xu and Jianqiang Zhao. The source proves some special cases while posing the general claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=1 the smoothing is ordinary prefix summation. Larger positive j and depth one or head one are included. The separate first clause handles j=0.",
+      "clause": "eventual-positive-smoothing",
+      "conclusion": "The Lean relation 0 < coefficient is exactly C_n^{j;k;ell}>0. The strict sign and eventual quantification both match the second assertion of Conjecture 1.3.",
+      "definitions": "xuZhaoSmoothedCoeff multiplies the previously defined reciprocal series by the expansion of (1-x)^(-j) and takes its ordinary coefficient at n.",
+      "dependencies": "This uses the same reciprocal series as the negativity clause and the explicit invOneSubPow coefficient construction. Its assumptions do not invoke the multiple zeta sum.",
+      "hypotheses": "The hypothesis 1 ≤ j matches the positive smoothing order in the source, with all positive heads and tails of any length and every positive ell retained.",
+      "nonvacuity": "Positive integers j are available, including j=1, for every composition and reciprocal power. The eventual quantifier on the unbounded natural indices cannot hold on an empty tail.",
+      "quantifiers": "For each outer composition and ell, the target binds each natural j satisfying 1 ≤ j before the eventual quantifier on n, allowing a separate threshold for every fixed j.",
+      "scope_and_credit": "This is the second inequality of Conjecture 1.3, p. 4. The known all-ones and low-depth cases are credited to the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For j=1 the binomial factor equals one and the baseline is the reciprocal zeta power. Head one has no zeta-bound obligation and remains covered by the first two clauses.",
+      "clause": "strict-admissible-binomial-bound",
+      "conclusion": "The left side of Lean’s strict < is the lower bound binomial(n+j-1,n)/zeta(k)^ell, and the right side is C_n^{j;k;ell}. This is the source’s strict > comparison.",
+      "definitions": "The real power of the inverse of the grouped zeta sum is 1/zeta(k)^ell. Nat.choose (n+j-1) n is the paper’s binomial factor, coerced to the real numbers.",
+      "dependencies": "The comparison uses both the grouped zeta definition and the same smoothed ordinary coefficient as the positive-sign clause. Convergence and normalization are the standard strict-index source facts.",
+      "hypotheses": "Head greater than one ensures the strict multiple-zeta sum converges. The positive power ell and 1 ≤ j retain the original hypotheses and ensure natural subtraction of one is exact.",
+      "nonvacuity": "Admissible heads exist and the zeta sum has strictly positive terms starting with the minimal tuple. The bound is finite and positive for j ≥ 1.",
+      "quantifiers": "The admissibility implication follows the universal composition and ell binders, and j is fixed before eventual natural n. This preserves the independent parameter-dependent threshold.",
+      "scope_and_credit": "This is the Moreover assertion of Xu and Zhao’s Conjecture 1.3, p. 4. It is included with its full scope and strict inequality in the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "973efb3c01989dbfcc1a958cb8b28ef89b9c4a456eedb34222d6fd8d13ffb86c",
+  "repository": "lean4human/L4H-20261210-072658-5531-XuZhaoTrivariateCauchyCoefficientSigns",
+  "reviewer_operation": "site-review-qhOBRXpPSadc3qU9ZHVK3gAq00WoSRKJlApQlSPRupw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript contains equation (4) in normalized form, equation (5), the admissible multiple-zeta definition, and all three strict eventual inequalities of Conjecture 1.3. The published Chinese statement and assumptions express the same domains, comparison and parameter-dependent thresholds. Each mathematical obligation is anchored to a literal manuscript excerpt and a literal fragment of the frozen Lean target. The composition domain, depth shift, ordinary reciprocal and smoothing operations, admissibility and zeta denominator were checked against the fixed paper on pp. 3–4. The entire conjunction is present in Lean. The positivity and negativity assertions retain all positive compositions, and admissibility is applied only to the binomial lower bound. Separate questions in §§6 and 10 have their own source coordinates.",
+  "source_digest": "17ab8c95810c0aa7dfcf901356ee6439cf6ea9b15d47e93aac926ab35db9ecff",
+  "target_id": "proposition"
+}

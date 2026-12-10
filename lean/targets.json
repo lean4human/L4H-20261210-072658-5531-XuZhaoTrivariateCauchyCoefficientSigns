@@ -24,6 +24,30 @@
           "value": "这些不等式给出归一化多重多对数的倒数幂及其反复部分求和的系数最终符号。当 $j=1$ 且 $k_1>1$ 时，严格下界将有理系数直接与 $\\zeta(\\mathbf{k})^{-\\ell}$ 比较。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique minimal strict tuple ensures a positive constant after the depth shift. Head equal to one is included in the sign clauses, and the zeta comparison is guarded by head greater than one. The j=0 coefficient is the reciprocal alone, while j=1 gives the constant zeta baseline in the comparison.",
+        "correspondence": {
+          "conclusion": "The conjunction asserts strict negativity for j=0 eventually, strict positivity for every fixed positive j eventually, and for each admissible composition and each fixed positive j a strict eventual lower bound by the binomial coefficient divided by zeta(k)^ell.",
+          "correspondence": "The coefficient at normalized index n fixes m1=n+d in the strict sum. The paper’s x^d/Li ratio is the inverse of F. The grouped zeta denominator and chosen binomial index agree exactly. Each natural atTop quantifier is equivalent to an existential threshold followed by every index at or above it.",
+          "definitions": "The head and tail encode the composition. The finite harmonic recursion sums over strict decreasing positive indices, the depth shift gives F=x^(-d)Li, and the real formal reciprocal power and invOneSubPow give ordinary C coefficients. The zeta sum groups the convergent strict-index sum by the largest index.",
+          "hypotheses": "The positive head and positive tail entries encode positive composition entries with d≥1. The power ell is positive, n and j are naturals, the two smoothed assertions require j≥1, and just the zeta comparison requires k_1>1.",
+          "reviewer": "site-review-qhOBRXpPSadc3qU9ZHVK3gAq00WoSRKJlApQlSPRupw",
+          "scope": "The target covers the complete original Conjecture 1.3, including both sign assertions and the strict admissible bound, all positive compositions and powers, and each fixed smoothing order. The previously established special cases and the later formal result have separate credit.",
+          "source_statement": "The fixed source is Xu and Zhao, arXiv:2609.11072v1, §1.3, equation (4) on p. 3, equation (5) and Conjecture 1.3 on p. 4. The complete conjecture is its two eventual signs and its admissible strict lower bound."
+        },
+        "dependencies": "The frozen target imports Mathlib and explicitly defines the harmonic recursion, normalized coefficient, reciprocal series, smoothing and grouped zeta sum. The source-level comparison follows these definitions and the ordinary power-series convention. The cited formal proof uses the fixed TrureTuring full_result and its grouped-zeta identification.",
+        "domains": "All composition entries and reciprocal powers are positive natural numbers. The finite tail can be empty, giving depth one. The ordinary coefficients are real numbers, using natural indices; the source coefficients are determined by expansion about zero.",
+        "evidence": {
+          "audit_sha256": "6f3e9198d04fe39f0199e5c92cbcf1f5237d5429bf0341560157f32847f66974",
+          "owner_pull_request": 1,
+          "proposal_sha256": "973efb3c01989dbfcc1a958cb8b28ef89b9c4a456eedb34222d6fd8d13ffb86c"
+        },
+        "nonvacuity": "The composition and power domains contain every positive singleton composition and positive power. The reciprocal exists from the positive constant. For an admissible head the strict zeta sum converges to a positive real, and every eventually assertion ranges over the unbounded natural indices.",
+        "preparer": "site-publication-b664e3e5a0e0a43daba63c103b9825506bb6c355",
+        "reviewer": "site-review-qhOBRXpPSadc3qU9ZHVK3gAq00WoSRKJlApQlSPRupw",
+        "source_sha256": "17ab8c95810c0aa7dfcf901356ee6439cf6ea9b15d47e93aac926ab35db9ecff",
+        "target_digest": "660f1b4b153a704bdbf7daaa462040ab28e2f6ccf0c0d7a04d14a4fb4a4f5ed8"
+      },
       "source": {
         "authors": [
           "Ce Xu",
@@ -35,7 +59,7 @@
         "revision": "b664e3e5a0e0a43daba63c103b9825506bb6c355",
         "sha256": "17ab8c95810c0aa7dfcf901356ee6439cf6ea9b15d47e93aac926ab35db9ecff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "660f1b4b153a704bdbf7daaa462040ab28e2f6ccf0c0d7a04d14a4fb4a4f5ed8"
     }
   }
