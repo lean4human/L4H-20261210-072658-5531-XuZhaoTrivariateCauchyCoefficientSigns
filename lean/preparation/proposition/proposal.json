@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbf{k}=(k_1,\\dots,k_d)$ be a nonempty composition with all $k_i\\ge 1$. Define\n$$\n\\operatorname{Li}_{\\mathbf{k}}(x)=\\sum_{m_1>\\cdots>m_d>0}\n  \\frac{x^{m_1}}{m_1^{k_1}\\cdots m_d^{k_d}},\n\\qquad F_{\\mathbf{k}}(x)=x^{-d}\\operatorname{Li}_{\\mathbf{k}}(x).\n$$\nHere $F_{\\mathbf{k}}$ is obtained by removing the initial factor $x^d$ and taking the removable value at zero. It has a positive constant coefficient.",
+      "id": "composition-and-polylogarithm",
+      "lean_fragment": "noncomputable def xuZhaoHarmonic : List ℕ+ → ℕ → ℝ\n  | [], _ => 1\n  | k :: ks, N =>\n      ∑ m ∈ Finset.range N, xuZhaoHarmonic ks m / ((m + 1 : ℕ) : ℝ) ^ (k : ℕ)\n\ndef xuZhaoDepth (tail : List ℕ+) : ℕ := tail.length + 1\n\n/-- The coefficient of x^(n+d) in the multiple polylogarithm of depth d. -/\nnoncomputable def xuZhaoNormalizedCoeff (head : ℕ+) (tail : List ℕ+) (n : ℕ) : ℝ :=\n  xuZhaoHarmonic tail (n + tail.length) / ((n + xuZhaoDepth tail : ℕ) : ℝ) ^ (head : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $\\ell\\ge 1$ and $j\\ge 0$, set\n$$\nC_n^{j;\\mathbf{k};\\ell}=[x^n](1-x)^{-j}F_{\\mathbf{k}}(x)^{-\\ell}.\n$$",
+      "id": "ordinary-reciprocal-and-smoothing",
+      "lean_fragment": "noncomputable def xuZhaoReciprocal (head : ℕ+) (tail : List ℕ+) (ell : ℕ+) :\n    PowerSeries ℝ :=\n  ((PowerSeries.mk (xuZhaoNormalizedCoeff head tail)) ^ (ell : ℕ))⁻¹\n\n/-- Ordinary coefficient after multiplication by (1-x)^(-j). -/\nnoncomputable def xuZhaoSmoothedCoeff (p : PowerSeries ℝ) (j n : ℕ) : ℝ :=\n  PowerSeries.coeff n ((PowerSeries.invOneSubPow ℝ j).val * p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $k_1>1$, write $\\zeta(\\mathbf{k})=\\operatorname{Li}_{\\mathbf{k}}(1)$ for the convergent strict multiple zeta sum.",
+      "id": "admissible-zeta",
+      "lean_fragment": "noncomputable def xuZhaoZeta (head : ℕ+) (tail : List ℕ+) : ℝ :=\n  ∑' n : ℕ, xuZhaoNormalizedCoeff head tail n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $C_n^{0;\\mathbf{k};\\ell}<0$ for all sufficiently large $n$.",
+      "id": "eventual-negativity",
+      "lean_fragment": "∀ (head : ℕ+) (tail : List ℕ+) (ell : ℕ+),\n    (∀ᶠ n : ℕ in atTop, PowerSeries.coeff n (xuZhaoReciprocal head tail ell) < 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For each fixed integer $j\\ge 1$, $C_n^{j;\\mathbf{k};\\ell}>0$ for all sufficiently large $n$.",
+      "id": "eventual-positive-smoothing",
+      "lean_fragment": "(∀ j : ℕ, 1 ≤ j → ∀ᶠ n : ℕ in atTop,\n      0 < xuZhaoSmoothedCoeff (xuZhaoReciprocal head tail ell) j n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. If $k_1>1$, then for each fixed integer $j\\ge 1$,\n   $C_n^{j;\\mathbf{k};\\ell}>\\binom{n+j-1}{n}/\\zeta(\\mathbf{k})^\\ell$ for all sufficiently large $n$.",
+      "id": "strict-admissible-binomial-bound",
+      "lean_fragment": "(1 < (head : ℕ) → ∀ j : ℕ, 1 ≤ j → ∀ᶠ n : ℕ in atTop,\n      (xuZhaoZeta head tail)⁻¹ ^ (ell : ℕ) * (Nat.choose (n + j - 1) n : ℝ) <\n        xuZhaoSmoothedCoeff (xuZhaoReciprocal head tail ell) j n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b664e3e5a0e0a43daba63c103b9825506bb6c355",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the entire conjunction in Conjecture 1.3 with ordinary power series over the reals, a finite strict-index harmonic recursion and a grouped zeta sum. Each eventual assertion retains the parameter-dependent threshold.",
+      "credit": "Ce Xu and Jianqiang Zhao proposed the conjecture in arXiv:2609.11072v1 (10 September 2026). They establish the all-ones and stated low-depth cases in Theorems 1.1, 8.2, 9.6, 9.9 and Corollary 9.11. The complete formal result is registered by TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Xu and Zhao study reciprocal powers of multiple polylogarithms and their iterated sums as extensions of Gregory and Nörlund coefficients. Their admissible lower bound relates rational ordinary coefficients to reciprocal multiple-zeta values.",
+      "statement": "Let $\\mathbf{k}=(k_1,\\dots,k_d)$ be a nonempty composition with all $k_i\\ge 1$. Define\n$$\n\\operatorname{Li}_{\\mathbf{k}}(x)=\\sum_{m_1>\\cdots>m_d>0}\n  \\frac{x^{m_1}}{m_1^{k_1}\\cdots m_d^{k_d}},\n\\qquad F_{\\mathbf{k}}(x)=x^{-d}\\operatorname{Li}_{\\mathbf{k}}(x).\n$$\nHere $F_{\\mathbf{k}}$ is obtained by removing the initial factor $x^d$ and taking the removable value at zero. It has a positive constant coefficient. For integers $\\ell\\ge 1$ and $j\\ge 0$, set\n$$\nC_n^{j;\\mathbf{k};\\ell}=[x^n](1-x)^{-j}F_{\\mathbf{k}}(x)^{-\\ell}.\n$$\nWhen $k_1>1$, write $\\zeta(\\mathbf{k})=\\operatorname{Li}_{\\mathbf{k}}(1)$ for the convergent strict multiple zeta sum.\n\nFor every such $\\mathbf{k}$ and $\\ell$, the conjecture asserts the following.\n\n1. $C_n^{0;\\mathbf{k};\\ell}<0$ for all sufficiently large $n$.\n2. For each fixed integer $j\\ge 1$, $C_n^{j;\\mathbf{k};\\ell}>0$ for all sufficiently large $n$.\n3. If $k_1>1$, then for each fixed integer $j\\ge 1$,\n   $C_n^{j;\\mathbf{k};\\ell}>\\binom{n+j-1}{n}/\\zeta(\\mathbf{k})^\\ell$ for all sufficiently large $n$.\n\nThe thresholds may depend on $\\mathbf{k}$, $\\ell$ and the fixed $j$ in each assertion.",
+      "title": "Xu–Zhao Conjecture 1.3 on signs of trivariate Cauchy coefficients"
+    },
+    "zh": {
+      "contribution": "目标在实数普通幂级数中形式化猜想 1.3 的全部三条结论，以有限严格降序指标和表示归一化系数，并按最大指标分组定义多重 ζ 值。最终成立的阈值保留对各固定参数的依赖。",
+      "credit": "原猜想由 Ce Xu 与 Jianqiang Zhao 在 2026 年 9 月 10 日的 arXiv:2609.11072v1 提出。该文的定理 1.1、8.2、9.6、9.9 及推论 9.11 覆盖全 1 序列和所述低深度情形。完整形式化结论由 TrureTuring 登记于固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "Xu 与 Zhao 将多重多对数的倒数幂及其反复部分求和用于推广 Gregory 系数和 Nörlund 系数。可容许指标的严格下界联系了普通幂级数的有理系数与多重 ζ 值的倒数幂。",
+      "statement": "设 $\\mathbf{k}=(k_1,\\dots,k_d)$ 是一个非空的正整数序列。定义\n$$\n\\operatorname{Li}_{\\mathbf{k}}(x)=\\sum_{m_1>\\cdots>m_d>0}\n  \\frac{x^{m_1}}{m_1^{k_1}\\cdots m_d^{k_d}},\n\\qquad F_{\\mathbf{k}}(x)=x^{-d}\\operatorname{Li}_{\\mathbf{k}}(x).\n$$\n将 $\\operatorname{Li}_{\\mathbf{k}}(x)$ 除去因子 $x^d$，并在零点取可去值，得到常数项为正的 $F_{\\mathbf{k}}$。对整数 $\\ell\\ge 1$ 和 $j\\ge 0$，令\n$$\nC_n^{j;\\mathbf{k};\\ell}=[x^n](1-x)^{-j}F_{\\mathbf{k}}(x)^{-\\ell}.\n$$\n若 $k_1>1$，记 $\\zeta(\\mathbf{k})=\\operatorname{Li}_{\\mathbf{k}}(1)$ 为收敛的严格降序指标多重 ζ 值。\n\n猜想断言，对任意这样的 $\\mathbf{k}$ 和 $\\ell$，以下三条均成立。\n\n1. 当 $n$ 充分大时，$C_n^{0;\\mathbf{k};\\ell}<0$。\n2. 对每个固定的整数 $j\\ge 1$，当 $n$ 充分大时，$C_n^{j;\\mathbf{k};\\ell}>0$。\n3. 若 $k_1>1$，则对每个固定的整数 $j\\ge 1$，当 $n$ 充分大时，\n   $C_n^{j;\\mathbf{k};\\ell}>\\binom{n+j-1}{n}/\\zeta(\\mathbf{k})^\\ell$。\n\n各条结论的起始下标可依赖于 $\\mathbf{k}$、$\\ell$ 以及其中固定的 $j$。",
+      "title": "Xu–Zhao 猜想 1.3 关于三变量柯西系数的最终符号"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072658-5531-XuZhaoTrivariateCauchyCoefficientSigns",
+  "review_scope": {
+    "boundary_cases": "The unique minimal strict tuple ensures a positive constant after the depth shift. Head equal to one is included in the sign clauses, and the zeta comparison is guarded by head greater than one. The j=0 coefficient is the reciprocal alone, while j=1 gives the constant zeta baseline in the comparison.",
+    "correspondence": {
+      "conclusion": "The conjunction asserts strict negativity for j=0 eventually, strict positivity for every fixed positive j eventually, and for each admissible composition and each fixed positive j a strict eventual lower bound by the binomial coefficient divided by zeta(k)^ell.",
+      "correspondence": "The coefficient at normalized index n fixes m1=n+d in the strict sum. The paper’s x^d/Li ratio is the inverse of F. The grouped zeta denominator and chosen binomial index agree exactly. Each natural atTop quantifier is equivalent to an existential threshold followed by every index at or above it.",
+      "definitions": "The head and tail encode the composition. The finite harmonic recursion sums over strict decreasing positive indices, the depth shift gives F=x^(-d)Li, and the real formal reciprocal power and invOneSubPow give ordinary C coefficients. The zeta sum groups the convergent strict-index sum by the largest index.",
+      "hypotheses": "The positive head and positive tail entries encode positive composition entries with d≥1. The power ell is positive, n and j are naturals, the two smoothed assertions require j≥1, and just the zeta comparison requires k_1>1.",
+      "reviewer": "site-review-qhOBRXpPSadc3qU9ZHVK3gAq00WoSRKJlApQlSPRupw",
+      "scope": "The target covers the complete original Conjecture 1.3, including both sign assertions and the strict admissible bound, all positive compositions and powers, and each fixed smoothing order. The previously established special cases and the later formal result have separate credit.",
+      "source_statement": "The fixed source is Xu and Zhao, arXiv:2609.11072v1, §1.3, equation (4) on p. 3, equation (5) and Conjecture 1.3 on p. 4. The complete conjecture is its two eventual signs and its admissible strict lower bound."
+    },
+    "dependencies": "The frozen target imports Mathlib and explicitly defines the harmonic recursion, normalized coefficient, reciprocal series, smoothing and grouped zeta sum. The source-level comparison follows these definitions and the ordinary power-series convention. The cited formal proof uses the fixed TrureTuring full_result and its grouped-zeta identification.",
+    "domains": "All composition entries and reciprocal powers are positive natural numbers. The finite tail can be empty, giving depth one. The ordinary coefficients are real numbers, using natural indices; the source coefficients are determined by expansion about zero.",
+    "nonvacuity": "The composition and power domains contain every positive singleton composition and positive power. The reciprocal exists from the positive constant. For an admissible head the strict zeta sum converges to a positive real, and every eventually assertion ranges over the unbounded natural indices.",
+    "preparer": "site-publication-b664e3e5a0e0a43daba63c103b9825506bb6c355",
+    "reviewer": "site-review-qhOBRXpPSadc3qU9ZHVK3gAq00WoSRKJlApQlSPRupw",
+    "source_sha256": "17ab8c95810c0aa7dfcf901356ee6439cf6ea9b15d47e93aac926ab35db9ecff",
+    "target_digest": "660f1b4b153a704bdbf7daaa462040ab28e2f6ccf0c0d7a04d14a4fb4a4f5ed8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ce Xu",
+      "Jianqiang Zhao"
+    ],
+    "locator": "arXiv:2609.11072v1, §1.3, Conjecture 1.3 and equation (5), p. 4. The strict-index definition of the multiple polylogarithm is equation (4), p. 3.",
+    "path": "README.md",
+    "prior_credit": "Xu and Zhao establish the all-ones case using their all-ones identity and Theorems 1.1 and 8.2. Theorems 9.6 and 9.9 address depths one and two at reciprocal power one, and Corollary 9.11 addresses depth one at reciprocal power two. TrureTuring proves the full conjecture in D5.S3.AnalyticClosure.Polylogarithm.FiniteSlitAdmissibleSmoothing.full_result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "b664e3e5a0e0a43daba63c103b9825506bb6c355",
+    "sha256": "17ab8c95810c0aa7dfcf901356ee6439cf6ea9b15d47e93aac926ab35db9ecff"
+  },
+  "source_digest": "17ab8c95810c0aa7dfcf901356ee6439cf6ea9b15d47e93aac926ab35db9ecff",
+  "sources": {
+    "README.md": {
+      "sha256": "17ab8c95810c0aa7dfcf901356ee6439cf6ea9b15d47e93aac926ab35db9ecff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- The sum of reciprocal weights over strict positive tuples with largest index at most N. -/\nnoncomputable def xuZhaoHarmonic : List ℕ+ → ℕ → ℝ\n  | [], _ => 1\n  | k :: ks, N =>\n      ∑ m ∈ Finset.range N, xuZhaoHarmonic ks m / ((m + 1 : ℕ) : ℝ) ^ (k : ℕ)\n\ndef xuZhaoDepth (tail : List ℕ+) : ℕ := tail.length + 1\n\n/-- The coefficient of x^(n+d) in the multiple polylogarithm of depth d. -/\nnoncomputable def xuZhaoNormalizedCoeff (head : ℕ+) (tail : List ℕ+) (n : ℕ) : ℝ :=\n  xuZhaoHarmonic tail (n + tail.length) / ((n + xuZhaoDepth tail : ℕ) : ℝ) ^ (head : ℕ)\n\n/-- The reciprocal power of the series after removing x^d. -/\nnoncomputable def xuZhaoReciprocal (head : ℕ+) (tail : List ℕ+) (ell : ℕ+) :\n    PowerSeries ℝ :=\n  ((PowerSeries.mk (xuZhaoNormalizedCoeff head tail)) ^ (ell : ℕ))⁻¹\n\n/-- Ordinary coefficient after multiplication by (1-x)^(-j). -/\nnoncomputable def xuZhaoSmoothedCoeff (p : PowerSeries ℝ) (j n : ℕ) : ℝ :=\n  PowerSeries.coeff n ((PowerSeries.invOneSubPow ℝ j).val * p)\n\n/-- The strict multiple zeta sum for an admissible composition, grouped by largest index. -/\nnoncomputable def xuZhaoZeta (head : ℕ+) (tail : List ℕ+) : ℝ :=\n  ∑' n : ℕ, xuZhaoNormalizedCoeff head tail n\n\n/-- Xu and Zhao, arXiv:2609.11072v1, Conjecture 1.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (head : ℕ+) (tail : List ℕ+) (ell : ℕ+),\n    (∀ᶠ n : ℕ in atTop, PowerSeries.coeff n (xuZhaoReciprocal head tail ell) < 0) ∧\n    (∀ j : ℕ, 1 ≤ j → ∀ᶠ n : ℕ in atTop,\n      0 < xuZhaoSmoothedCoeff (xuZhaoReciprocal head tail ell) j n) ∧\n    (1 < (head : ℕ) → ∀ j : ℕ, 1 ≤ j → ∀ᶠ n : ℕ in atTop,\n      (xuZhaoZeta head tail)⁻¹ ^ (ell : ℕ) * (Nat.choose (n + j - 1) n : ℝ) <\n        xuZhaoSmoothedCoeff (xuZhaoReciprocal head tail ell) j n)\n",
+    "state": "preparing",
+    "target_digest": "660f1b4b153a704bdbf7daaa462040ab28e2f6ccf0c0d7a04d14a4fb4a4f5ed8"
+  },
+  "target_id": "proposition"
+}
