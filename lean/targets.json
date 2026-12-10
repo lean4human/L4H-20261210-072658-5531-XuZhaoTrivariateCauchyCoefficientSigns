@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072658-5531-XuZhaoTrivariateCauchyCoefficientSigns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathbf{k}=(k_1,\\dots,k_d)$ be a nonempty composition with all $k_i\\ge 1$. Define\n$$\n\\operatorname{Li}_{\\mathbf{k}}(x)=\\sum_{m_1>\\cdots>m_d>0}\n  \\frac{x^{m_1}}{m_1^{k_1}\\cdots m_d^{k_d}},\n\\qquad F_{\\mathbf{k}}(x)=x^{-d}\\operatorname{Li}_{\\mathbf{k}}(x).\n$$\nHere $F_{\\mathbf{k}}$ is obtained by removing the initial factor $x^d$ and taking the removable value at zero. It has a positive constant coefficient. For integers $\\ell\\ge 1$ and $j\\ge 0$, set\n$$\nC_n^{j;\\mathbf{k};\\ell}=[x^n](1-x)^{-j}F_{\\mathbf{k}}(x)^{-\\ell}.\n$$\nWhen $k_1>1$, write $\\zeta(\\mathbf{k})=\\operatorname{Li}_{\\mathbf{k}}(1)$ for the convergent strict multiple zeta sum.\n\nFor every such $\\mathbf{k}$ and $\\ell$, the conjecture asserts the following.\n\n1. $C_n^{0;\\mathbf{k};\\ell}<0$ for all sufficiently large $n$.\n2. For each fixed integer $j\\ge 1$, $C_n^{j;\\mathbf{k};\\ell}>0$ for all sufficiently large $n$.\n3. If $k_1>1$, then for each fixed integer $j\\ge 1$,\n   $C_n^{j;\\mathbf{k};\\ell}>\\binom{n+j-1}{n}/\\zeta(\\mathbf{k})^\\ell$ for all sufficiently large $n$.\n\nThe thresholds may depend on $\\mathbf{k}$, $\\ell$ and the fixed $j$ in each assertion.",
+          "title": "Xu–Zhao Conjecture 1.3 on signs of trivariate Cauchy coefficients",
+          "value": "These inequalities describe the eventual signs of the reciprocal powers of normalized multiple polylogarithms and their iterated partial sums. At $j=1$, the strict admissible bound compares the rational coefficients directly with $\\zeta(\\mathbf{k})^{-\\ell}$."
+        },
+        "zh": {
+          "statement": "设 $\\mathbf{k}=(k_1,\\dots,k_d)$ 是一个非空的正整数序列。定义\n$$\n\\operatorname{Li}_{\\mathbf{k}}(x)=\\sum_{m_1>\\cdots>m_d>0}\n  \\frac{x^{m_1}}{m_1^{k_1}\\cdots m_d^{k_d}},\n\\qquad F_{\\mathbf{k}}(x)=x^{-d}\\operatorname{Li}_{\\mathbf{k}}(x).\n$$\n将 $\\operatorname{Li}_{\\mathbf{k}}(x)$ 除去因子 $x^d$，并在零点取可去值，得到常数项为正的 $F_{\\mathbf{k}}$。对整数 $\\ell\\ge 1$ 和 $j\\ge 0$，令\n$$\nC_n^{j;\\mathbf{k};\\ell}=[x^n](1-x)^{-j}F_{\\mathbf{k}}(x)^{-\\ell}.\n$$\n若 $k_1>1$，记 $\\zeta(\\mathbf{k})=\\operatorname{Li}_{\\mathbf{k}}(1)$ 为收敛的严格降序指标多重 ζ 值。\n\n猜想断言，对任意这样的 $\\mathbf{k}$ 和 $\\ell$，以下三条均成立。\n\n1. 当 $n$ 充分大时，$C_n^{0;\\mathbf{k};\\ell}<0$。\n2. 对每个固定的整数 $j\\ge 1$，当 $n$ 充分大时，$C_n^{j;\\mathbf{k};\\ell}>0$。\n3. 若 $k_1>1$，则对每个固定的整数 $j\\ge 1$，当 $n$ 充分大时，\n   $C_n^{j;\\mathbf{k};\\ell}>\\binom{n+j-1}{n}/\\zeta(\\mathbf{k})^\\ell$。\n\n各条结论的起始下标可依赖于 $\\mathbf{k}$、$\\ell$ 以及其中固定的 $j$。",
+          "title": "Xu–Zhao 猜想 1.3 关于三变量柯西系数的最终符号",
+          "value": "这些不等式给出归一化多重多对数的倒数幂及其反复部分求和的系数最终符号。当 $j=1$ 且 $k_1>1$ 时，严格下界将有理系数直接与 $\\zeta(\\mathbf{k})^{-\\ell}$ 比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ce Xu",
+          "Jianqiang Zhao"
+        ],
+        "locator": "arXiv:2609.11072v1, §1.3, Conjecture 1.3 and equation (5), p. 4. The strict-index definition of the multiple polylogarithm is equation (4), p. 3.",
+        "path": "README.md",
+        "prior_credit": "Xu and Zhao establish the all-ones case using their all-ones identity and Theorems 1.1 and 8.2. Theorems 9.6 and 9.9 address depths one and two at reciprocal power one, and Corollary 9.11 addresses depth one at reciprocal power two. TrureTuring proves the full conjecture in D5.S3.AnalyticClosure.Polylogarithm.FiniteSlitAdmissibleSmoothing.full_result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "b664e3e5a0e0a43daba63c103b9825506bb6c355",
+        "sha256": "17ab8c95810c0aa7dfcf901356ee6439cf6ea9b15d47e93aac926ab35db9ecff"
+      },
+      "state": "preparing",
+      "target_digest": "660f1b4b153a704bdbf7daaa462040ab28e2f6ccf0c0d7a04d14a4fb4a4f5ed8"
+    }
+  }
 }
